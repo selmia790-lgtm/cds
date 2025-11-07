@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating hearts -->
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <!-- Password box -->
+  <div class="container">
+    <h1>Type the right date if it's <span class="name">Noussty 💗</span></h1>
+    <input type="password" id="password" placeholder="DD/MM/YYYY">
+    <button onclick="checkPassword()">Enter</button>
+    <p id="message"></p>
+    <p class="footer">Made with love for my little bunny 🐇💗</p>
+  </div>
+
+  <!-- Hint on the side -->
+  <div class="hint">
+    💌 <em>The password is the day we started dating...</em>
+  </div>
+
+ <script>
+  function checkPassword() {
+    const input = document.getElementById('password').value.trim();
+    const correctDate = "12/06/2025"; // 💕 change this to your date
+    const message = document.getElementById('message');
+
+    if (input === correctDate) {
+      message.textContent = "Welcome, 7abiibiii 💞";
+      message.style.color = "#e75480";
+      setTimeout(() => {
+        window.location.href = "surprise.html"; // redirects after 1.5s
+      }, 1500);
+    } else {
+      message.textContent = "Oops... try again :3 ";
+      message.style.color = "#999";
+    }
+  }
+  </script>
+
+</body>
+</html>

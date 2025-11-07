@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff 0%, #ffe6f0 100%);
+  overflow: hidden;
+}
+
+/* Main box */
+.container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid #ffb6c1;
+  border-radius: 25px;
+  box-shadow: 0 4px 20px rgba(255, 192, 203, 0.3);
+  padding: 40px;
+  text-align: center;
+  width: 320px;
+  z-index: 10;
+}
+
+h1 {
+  color: #e75480;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.name {
+  color: #ff8fab;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ffb6c1;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #ff8fab;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ff6f91;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
+/* Cute footer */
+.footer {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #e593a6;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Floating hearts animation */
+.hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  width: 20px;
+  height: 20px;
+  background: #ff8fab;
+  transform: rotate(45deg);
+  animation: float 8s infinite ease-in;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ff8fab;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: -10px;
+  top: 0;
+}
+
+/* Heart positions & animations */
+.heart:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.heart:nth-child(2) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.heart:nth-child(3) {
+  left: 50%;
+  animation-delay: 4s;
+}
+.heart:nth-child(4) {
+  left: 70%;
+  animation-delay: 1s;
+}
+.heart:nth-child(5) {
+  left: 85%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Romantic hint on the side */
+.hint {
+  position: fixed;
+  left: 20px;
+  bottom: 25px;
+  color: #e75480;
+  font-size: 1rem;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeIn 3s ease-in forwards;
+  animation-delay: 5s;
+  background: rgba(255, 240, 245, 0.9);
+  padding: 10px 18px;
+  border-radius: 15px;
+  border: 1px solid #ffb6c1;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+  z-index: 50;
+  transition: transform 0.5s ease;
+}
+
+/* gentle hover animation */
+.hint:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
